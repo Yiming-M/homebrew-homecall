@@ -1,0 +1,11 @@
+name: brew test-bot
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test-bot:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - run: brew test-bot --only-tap-syntax
